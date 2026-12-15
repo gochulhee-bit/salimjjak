@@ -9,33 +9,35 @@
 <link rel="apple-touch-icon" href="/icon.png">
 <link rel="icon" href="/icon.png">
 <title>살림짝</title>
-<meta name="claude:search" content="둘이 함께 쓰는 공유 일정과 가계부 앱. 열면 이 달 일정이 먼저 나오고, 수입과 지출, 자산, 멤버십과 쿠폰도 두 사람이 같이 기록하고 본다. 흰색과 회색 바탕에 큰 문장과 넓은 여백, 포인트 색은 청록 하나만 쓰는 간단한 화면이고, 밝은 모드와 어두운 모드를 고를 수 있다. 부부 가계부, 커플 캘린더, 공유 일정, 쿠폰 지갑, couple budget app.">
+<meta name="claude:search" content="둘이 함께 쓰는 공유 일정과 가계부 앱. 열면 이 달 일정이 먼저 나오고, 수입과 지출, 자산, 멤버십과 쿠폰도 두 사람이 같이 기록하고 본다. 흰색과 회색 바탕에 큰 문장과 넓은 여백, 두 사람을 녹색과 노란색으로 나타내는 간단한 화면이고, 밝은 모드와 어두운 모드를 고를 수 있다. 부부 가계부, 커플 캘린더, 공유 일정, 쿠폰 지갑, couple budget app.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <script>{const r=document.documentElement;r.dataset.host=r.dataset.theme||'';try{const t=JSON.parse(localStorage.getItem('sj.theme')||'""');if(t==='dark'||t==='light')r.dataset.theme=t}catch{}}</script>
 <style>@font-face{font-family:"Pretendard Variable";font-weight:45 920;font-display:block;src:url(/pretendard.woff2) format("woff2")}</style>
 <style>
-/* 살림짝: 흰 바탕, 큰 문장 하나, 넓은 여백, 포인트 색 하나.
-   사람은 이름과 진하기로 구분하고(진한 회색, 옅은 회색), 색은 '함께'와 단추에만 쓴다. */
+/* 살림짝: 흰 바탕, 큰 문장 하나, 넓은 여백. 색은 두 사람의 색, 녹색과 노란색뿐이다.
+   첫 번째 사람은 녹색, 두 번째 사람은 노란색, '함께'는 두 색을 나란히. 단추는 녹색. data-swap이 있으면 두 사람 색을 서로 바꾼다. */
 :root{
   color-scheme:light;
   --paper:#fff;--soft:#f5f5f6;--soft2:#e5e5e8;--ink:#1b1b1f;--mut:#6b6b73;--line:#eeeef0;
-  --key:#0b7a6b;--key-ink:#fff;--key-soft:#e8f3f1;
-  --a:#4b4b53;--b:#b4b4bc;--c:#0b7a6b;--bad:#c4414c;--sun:#b9575f;--shade:rgba(20,20,24,.42);
+  --key:#127d44;--key-ink:#fff;--key-soft:#e1f3e8;
+  --g:#1c9a55;--gs:#e1f3e8;--gd:#0d5c33;--y:#f2b500;--ys:#fdf0c8;--yd:#6a4b00;
+  --a:var(--g);--as:var(--gs);--ad:var(--gd);--b:var(--y);--bs:var(--ys);--bd:var(--yd);--bad:#c4414c;--sun:#b9575f;--shade:rgba(20,20,24,.42);
   --body:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){
   color-scheme:dark;
   --paper:#141416;--soft:#222226;--soft2:#39393f;--ink:#f2f2f4;--mut:#a4a4ac;--line:#28282c;
-  --key:#63c7b7;--key-ink:#06231e;--key-soft:#17312d;
-  --a:#d3d3d9;--b:#75757e;--c:#63c7b7;--bad:#ff8f97;--sun:#e39aa0;--shade:rgba(0,0,0,.6);
+  --key:#58c98a;--key-ink:#06220f;--key-soft:#173727;
+  --g:#46b87a;--gs:#173727;--gd:#93e2b6;--y:#f2c53d;--ys:#3b300f;--yd:#f4d377;--bad:#ff8f97;--sun:#e39aa0;--shade:rgba(0,0,0,.6);
 }}
 :root[data-theme=dark]{
   color-scheme:dark;
   --paper:#141416;--soft:#222226;--soft2:#39393f;--ink:#f2f2f4;--mut:#a4a4ac;--line:#28282c;
-  --key:#63c7b7;--key-ink:#06231e;--key-soft:#17312d;
-  --a:#d3d3d9;--b:#75757e;--c:#63c7b7;--bad:#ff8f97;--sun:#e39aa0;--shade:rgba(0,0,0,.6);
+  --key:#58c98a;--key-ink:#06220f;--key-soft:#173727;
+  --g:#46b87a;--gs:#173727;--gd:#93e2b6;--y:#f2c53d;--ys:#3b300f;--yd:#f4d377;--bad:#ff8f97;--sun:#e39aa0;--shade:rgba(0,0,0,.6);
 }
+:root[data-swap]{--a:var(--y);--as:var(--ys);--ad:var(--yd);--b:var(--g);--bs:var(--gs);--bd:var(--gd)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
@@ -54,10 +56,11 @@ button:disabled{opacity:.4;cursor:default}
 .mut{color:var(--mut)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-/* 사람 표시: 진한 점, 옅은 점, 함께는 포인트 색 */
+/* 사람 표시: 점, 막대, 둥근 그림 칸. 함께는 두 색을 반씩 */
 .sw{display:inline-block;width:.625rem;height:.625rem;flex:none;border-radius:50%}
-.sa,.pa{background:var(--a)}.sb,.pb{background:var(--b)}.sab,.pab{background:var(--c)}
+.sa,.pa{background:var(--a)}.sb,.pb{background:var(--b)}.sab,.cols .pab{background:linear-gradient(90deg,var(--a) 50%,var(--b) 50%)}.pab{background:linear-gradient(var(--a) 50%,var(--b) 50%)}
 .tile{display:grid;place-items:center;width:2.75rem;height:2.75rem;flex:none;border-radius:50%;background:var(--soft);color:var(--ink)}
+.tile[data-w=a]{background:var(--as);color:var(--ad)}.tile[data-w=b]{background:var(--bs);color:var(--bd)}.tile[data-w=ab]{background:linear-gradient(90deg,var(--as) 50%,var(--bs) 50%)}
 
 /* 뼈대 */
 .app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;position:relative}
@@ -223,7 +226,8 @@ dialog::backdrop{background:var(--shade)}
 .who3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .who3 button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:3.125rem;padding:0 8px;border-radius:16px;background:var(--soft);font-weight:600}
 .who3 button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.who3 [aria-pressed=true]{background:var(--key-soft);box-shadow:inset 0 0 0 2px var(--key);font-weight:750}
+.who3 [aria-pressed=true]{background:var(--as);box-shadow:inset 0 0 0 2px var(--a);font-weight:750}
+.who3 [data-w=b][aria-pressed=true]{background:var(--bs);box-shadow:inset 0 0 0 2px var(--b)}.who3 [data-w=ab][aria-pressed=true]{background:linear-gradient(90deg,var(--as) 50%,var(--bs) 50%);box-shadow:inset 0 0 0 2px color-mix(in oklab,var(--a),var(--b))}
 .photo{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .photo img{width:5rem;height:5rem;object-fit:cover;border-radius:16px;background:var(--soft)}
 .li{display:flex;align-items:center;gap:14px;width:calc(100% + 16px);margin:0 -8px;min-height:3.75rem;padding:8px;border-radius:16px}
@@ -247,7 +251,7 @@ label.li:active{background:none}
 .dc.off{opacity:.35}
 .dc small{position:absolute;right:1px;top:4px;font-size:.75rem;font-weight:700;color:var(--mut)}
 .ev{z-index:1;pointer-events:none;font-size:.78125rem;font-weight:650;font-style:normal;letter-spacing:-.045em;line-height:1.25rem;padding:0 4px;margin:0 2px;border-radius:6px;overflow:hidden;white-space:nowrap}
-.ev.ea{background:var(--soft2);color:var(--ink)}.ev.eb{background:var(--soft);color:var(--mut);box-shadow:inset 0 0 0 1px var(--soft2)}.ev.eab{background:var(--key-soft);color:var(--key)}
+.ev.ea{background:var(--as);color:var(--ad)}.ev.eb{background:var(--bs);color:var(--bd)}.ev.eab{background:linear-gradient(90deg,var(--as) 50%,var(--bs) 50%);color:var(--ink)}
 .ev.l0{margin-left:0;border-top-left-radius:0;border-bottom-left-radius:0}.ev.r0{margin-right:0;border-top-right-radius:0;border-bottom-right-radius:0}
 .dd{font-weight:700;color:var(--mut);white-space:nowrap;letter-spacing:-.02em}
 
@@ -313,7 +317,7 @@ details[open] summary::after{transform:rotate(-135deg);margin-top:.25rem}
 .hello .art{display:block;width:4.5rem;height:4.5rem;margin:0 0 4px -4px}
 .hello form,.hello .msg{flex:none;width:100%;max-width:32rem;margin:0 auto;padding:22px 20px 24px;display:grid;gap:12px}
 .hello h1{font-size:1.75rem;font-weight:800;line-height:1.28;letter-spacing:-.04em}
-.hello .nm .sw{display:none}
+.hello .nm{display:flex;align-items:center;gap:10px}.hello .nm input{flex:1}
 .btn{text-decoration:none}
 #syncb{position:relative}
 #syncb[data-c]:not([data-c=off])::after{content:"";position:absolute;right:8px;top:8px;width:9px;height:9px;border-radius:50%;border:2px solid var(--paper);box-sizing:content-box;background:var(--key)}
@@ -425,7 +429,7 @@ details[open] summary::after{transform:rotate(-135deg);margin-top:.25rem}
 <div class="app" id="app" data-phase="boot">
   <div style="min-height:0">
     <header class="bar" id="bar">
-      <span class="brand"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M13.4 20.4H7.200a6.200 6.200 0 1 1 6.200-6.200z" fill="var(--key)"/><path d="M14.600 20.400h6.200a6.200 6.200 0 1 0-6.200-6.200z" fill="var(--key)" opacity=".38"/></svg>살림짝</span>
+      <span class="brand"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M13.4 20.4H7.200a6.200 6.200 0 1 1 6.200-6.200z" fill="var(--g)"/><path d="M14.600 20.400h6.200a6.200 6.200 0 1 0-6.200-6.200z" fill="var(--y)"/></svg>살림짝</span>
       <span id="tools" hidden><claude-share hidden><button type="button" class="ib" aria-label="함께 쓸 사람 초대"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user-plus"/></svg></button></claude-share><button type="button" class="ib" id="syncb" hidden data-act="set" data-p="sync" aria-label="둘이 함께 쓰기"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-left-right"/></svg></button><button type="button" class="ib" data-act="find" aria-label="찾기"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg></button><button type="button" class="ib" data-act="set" aria-label="설정"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-settings"/></svg></button></span>
     </header>
     <div id="band"></div>
@@ -641,7 +645,7 @@ async function scanPhoto(file){
 
 /* ---------- 상태 ---------- */
 const S={phase:'boot',tab:'cal',ym:today().slice(0,7),day:today(),mode:'day',who:'',ft:'',q:'',an:'exp',span:6,col:'',open:'',seg:'all',fresh:''};
-const G={store:null,db:null,home:null,me:LS.get('me',''),uid:null,demo:false,ro:false,assets:null,dl:null,user:null,late:false,slow:false};
+const G={store:null,db:null,home:null,me:LS.get('me',''),uid:null,demo:false,ro:false,assets:null,dl:null,user:null,late:false,slow:false,up:null};
 let ACC=[],CARD=[],RULE=[],EV=[],UN=[],evFrom='',evUn=null;
 const MON=new Map(),memo=new Map();
 const cats=t=>{const c=G.home?.cats?.[t];return Array.isArray(c)&&c.length?c:CATS[t]||[]};
@@ -761,10 +765,10 @@ let raf=0;
 const paint=()=>{raf||=requestAnimationFrame(()=>{raf=0;render()})};
 function render(){
   const fk=document.activeElement?.dataset?.k,typing=document.activeElement?.id==='lq',y=main.scrollTop;
-  $('#app').dataset.phase=S.phase;
+  $('#app').dataset.phase=S.phase;ROOT.toggleAttribute('data-swap',!!G.home?.swap);
   $('#tabs').innerHTML=S.phase==='app'?TABS.map(([k,n,i])=>`<button type="button" data-act="tab" data-t="${k}" data-k="t-${k}" ${S.tab===k?'aria-current="page"':''}>${ic(i)}${n}</button>`).join(''):'';
   $('#tools').hidden=S.phase!=='app';
-  $('#band').innerHTML=S.phase!=='app'?'':G.demo?`<div class="band"><span>예시예요. 여기서 쓴 것은 저장되지 않아요.</span><button type="button" data-act="undemo">끝내기</button></div>`:G.ro?`<div class="band"><span>보기만 할 수 있어요. 편집자로 초대받으면 기록할 수 있어요.</span></div>`:inviteBand();
+  $('#band').innerHTML=S.phase!=='app'?'':G.demo?`<div class="band"><span>예시예요. 여기서 쓴 것은 저장되지 않아요.</span><button type="button" data-act="undemo">끝내기</button></div>`:G.ro?`<div class="band"><span>보기만 할 수 있어요. 편집자로 초대받으면 기록할 수 있어요.</span></div>`:(APP&&upBand())||inviteBand();
   if(typing&&S.phase==='app'&&S.tab==='led'&&S.mode==='month'){$('#mlist').innerHTML=monthList();fab();return}
   main.innerHTML=S.phase==='app'?({led:vLed,cal:vCal,ana:vAna,ast:vAst,cpn:vCpn})[S.tab]():hello();
   main.scrollTop=y;fab();
@@ -911,7 +915,7 @@ function vCpn(){
 
 /* 처음 화면 */
 function art(){ // 맞물리는 두 조각
-  return`<svg class="art" viewBox="0 0 28 28" aria-hidden="true"><path d="M13.6 20.4H7.200a6.200 6.200 0 1 1 6.400-6.200z" fill="var(--key)"/><path d="M14.400 20.400h6.400a6.200 6.200 0 1 0-6.400-6.200z" fill="var(--key)" opacity=".38"/></svg>`;
+  return`<svg class="art" viewBox="0 0 28 28" aria-hidden="true"><path d="M13.6 20.4H7.200a6.200 6.200 0 1 1 6.400-6.200z" fill="var(--g)"/><path d="M14.400 20.400h6.400a6.200 6.200 0 1 0-6.400-6.200z" fill="var(--y)"/></svg>`;
 }
 let HN={a:'',b:'',me:'a'};
 function hello(){
@@ -939,8 +943,9 @@ function hello(){
 /* ---------- 시트 ---------- */
 const dlg=$('#sheet');let F={},onSave=null,onShut=null;
 function sheet(title,html,o={}){
-  onSave=o.save||null;onShut=o.shut||null;
+  onSave=o.save||null;onShut=o.shut||null;const said=$('#toast',dlg);
   dlg.innerHTML=`<form method="dialog" novalidate style="display:contents" autocomplete="off"><div class="shd"><button type="button" class="ib" data-act="${o.back?'back':'shut'}" ${o.back?`data-p="${o.back}"`:''} aria-label="${o.back?'뒤로':'닫기'}">${ic(o.back?'chevron-left':'x')}</button>${o.head||''}</div><div class="sbd"><h2 id="st" tabindex="-1">${title}</h2>${html}<p class="err" id="er" role="alert" hidden></p></div>${o.save?`<div class="cta">${o.side||''}<button class="btn" id="sv">${o.label||'저장하기'}</button></div>`:''}</form>`;
+  if(said)dlg.append(said);   // 떠 있던 알림은 화면이 바뀌어도 남긴다
   if(!dlg.open)dlg.showModal();
   fit();F.dirty=false;if(o.focus)$(o.focus,dlg)?.focus();else $('#st').focus();
 }
@@ -1130,13 +1135,18 @@ function showCard(c){
 function setSheet(p=''){
   const h=G.home,B=h.budget||{};F={k:'set',p};
   const li=(page,i,t,s)=>`<li><button type="button" class="li" data-act="set" data-p="${page}"><span class="tile no">${ic(i)}</span><span><b>${t}</b><small>${s}</small></span>${ic('chevron-right')}</button></li>`;
-  if(!p)return sheet('설정',`<ul>${G.newer&&C.k?`<li><button type="button" class="li" data-act="upd"><span class="tile no">${ic('download')}</span><span><b>새 버전 ${esc(G.newer)} 받기</b><small>지금 앱 위에 그대로 설치하면 기록이 남아 있어요</small></span>${ic('chevron-right')}</button></li>`:''}${li('names','users','두 사람',`${esc(nm('a'))}, ${esc(nm('b'))} (이 기기는 ${esc(nm(G.me||'a'))})`)}${APP?`<li><button type="button" class="li" data-act="invite"><span class="tile no">${ic('user-plus')}</span><span><b>초대하기</b><small>링크를 보내면 바로 함께 써요</small></span>${ic('chevron-right')}</button></li>`+li('sync','arrow-left-right','둘이 함께 쓰기',CTEXT[C.st]):li('share','user-plus','함께 쓰기','상대방 기기에서도 열기')}${APP&&APP.kind!=='web'?li('alarm','bell','아침 알림',LS.get('alarm',false)?'켜져 있어요':'꺼져 있어요'):''}${li('budget','piggy-bank','예산',B.total?`한 달 ${won(B.total)}`:'아직 정하지 않았어요')}${li('rules','repeat','매달 기록',`${RULE.filter(r=>!r.to||r.to>=today().slice(0,7)).length}개가 저절로 기록돼요`)}${li('cats','sliders-horizontal','분류','이름과 그림 바꾸기, 새로 만들기')}${li('theme','sun-moon','화면 모드',{light:'밝게',dark:'어둡게'}[modeOf()]||'자동')}${li('size','eye','글자 크기',['보통','크게','아주 크게'][LS.get('size',0)]||'보통')}${li('out','download',APP?'백업과 내보내기':'내보내기',APP?'파일로 보관하고 되살리기':'엑셀 파일, 앱으로 옮기기')}</ul>${APP?`<p class="hint">살림짝 ${esc(G.ver)}. ${C.k?'기록은 이 기기와 둘만의 공유 공간에 저장돼요.':'기록은 이 기기 안에만 저장돼요.'} <button type="button" class="lnk" data-act="lic" style="min-height:2rem;font-size:.875rem">글꼴과 도구 사용권</button></p>`:''}`);
+  if(!p)return sheet('설정',`<ul>${li('names','users','두 사람',`${esc(nm('a'))}, ${esc(nm('b'))} (이 기기는 ${esc(nm(G.me||'a'))})`)}${APP?`<li><button type="button" class="li" data-act="invite"><span class="tile no">${ic('user-plus')}</span><span><b>초대하기</b><small>링크를 보내면 바로 함께 써요</small></span>${ic('chevron-right')}</button></li>`+li('sync','arrow-left-right','둘이 함께 쓰기',CTEXT[C.st]):li('share','user-plus','함께 쓰기','상대방 기기에서도 열기')}${APP&&APP.kind!=='web'?li('alarm','bell','아침 알림',LS.get('alarm',false)?'켜져 있어요':'꺼져 있어요'):''}${li('budget','piggy-bank','예산',B.total?`한 달 ${won(B.total)}`:'아직 정하지 않았어요')}${li('rules','repeat','매달 기록',`${RULE.filter(r=>!r.to||r.to>=today().slice(0,7)).length}개가 저절로 기록돼요`)}${li('cats','sliders-horizontal','분류','이름과 그림 바꾸기, 새로 만들기')}${li('theme','sun-moon','화면 모드',{light:'밝게',dark:'어둡게'}[modeOf()]||'자동')}${li('size','eye','글자 크기',['보통','크게','아주 크게'][LS.get('size',0)]||'보통')}${canUp()?li('upd','rotate-ccw','자동 업데이트',G.up?.ready?`새 버전 ${esc(G.up.v)}이 준비됐어요`:{auto:'켜져 있어요',tap:'새 버전이 나오면 알려 드려요',allow:'꺼져 있어요'}[APP.updateMode()]):''}${li('out','download',APP?'백업과 내보내기':'내보내기',APP?'파일로 보관하고 되살리기':'엑셀 파일, 앱으로 옮기기')}</ul>${APP?`<p class="hint">살림짝 ${esc(G.ver)}. ${C.k?'기록은 이 기기와 둘만의 공유 공간에 저장돼요.':'기록은 이 기기 안에만 저장돼요.'} <button type="button" class="lnk" data-act="lic" style="min-height:2rem;font-size:.875rem">글꼴과 도구 사용권</button></p>`:''}`);
   const b={back:'_'};
-  if(p==='names')sheet('두 사람',`<div class="f"><label for="na">${sw('a')} 첫 번째 사람</label><input type="text" id="na" maxlength="8" value="${esc(nm('a'))}"></div><div class="f"><label for="nb">${sw('b')} 두 번째 사람</label><input type="text" id="nb" maxlength="8" value="${esc(nm('b'))}"></div><div class="f"><label for="me">이 기기를 쓰는 사람</label><select id="me">${['a','b'].map(w=>`<option value="${w}" ${G.me===w?'selected':''}>${esc(nm(w))}</option>`).join('')}</select><p class="hint">기록할 때 이 사람이 먼저 골라져 있어요.</p></div>`,{...b,save:()=>{const a=$('#na').value.trim(),c=$('#nb').value.trim();if(!a||!c)return oops('두 사람 이름을 모두 적어 주세요.');G.me=$('#me').value;if(!G.demo)LS.set('me',G.me);if(!G.ro)save([['update','home/main',{names:{a,b:c},...(G.uid?{members:{[G.uid]:G.me}}:{})}]]);setSheet();paint()}});
+  if(p==='names')sheet('두 사람',`<div class="f"><label for="na">${sw('a')} 첫 번째 사람</label><input type="text" id="na" maxlength="8" value="${esc(nm('a'))}"></div><div class="f"><label for="nb">${sw('b')} 두 번째 사람</label><input type="text" id="nb" maxlength="8" value="${esc(nm('b'))}"></div>${G.ro?'':`<button type="button" class="btn sub" data-act="swap">${ic('arrow-left-right')}두 사람 색 서로 바꾸기</button>`}<div class="f"><label for="me">이 기기를 쓰는 사람</label><select id="me">${['a','b'].map(w=>`<option value="${w}" ${G.me===w?'selected':''}>${esc(nm(w))}</option>`).join('')}</select><p class="hint">기록할 때 이 사람이 먼저 골라져 있어요.</p></div>`,{...b,save:()=>{const a=$('#na').value.trim(),c=$('#nb').value.trim();if(!a||!c)return oops('두 사람 이름을 모두 적어 주세요.');G.me=$('#me').value;if(!G.demo)LS.set('me',G.me);if(!G.ro)save([['update','home/main',{names:{a,b:c},...(G.uid?{members:{[G.uid]:G.me}}:{})}]]);setSheet();paint()}});
   if(p==='share'){sheet('함께 쓰기',`<p>상대방도 Claude 계정이 있으면 같은 가계부를 함께 쓸 수 있어요.</p><ol style="padding-left:1.25rem;display:grid;gap:8px"><li>이 앱의 공유 메뉴를 열어 상대방 이메일을 넣어요.</li><li>권한을 <b>편집자</b>로 골라요. 보기 권한이나 공개 링크로는 함께 쓸 수 없어요.</li><li>상대방이 링크를 열고 자기 이름을 고르면 끝이에요.</li></ol><claude-share hidden><button type="button" class="btn" style="width:100%">${ic('user-plus')}공유 메뉴 열기</button></claude-share><p class="hint">링크를 모두에게 공개해도 초대받지 않은 바깥 사람에게는 기록이 보이지 않아요. 회사나 단체용 Claude를 쓴다면 같은 곳 사람에게는 보일 수 있으니 공개하지 마세요.</p>`,b)}
   if(p==='sync')return cloudPage(b);
   if(p==='alarm')sheet('아침 알림',`<label class="tog"><span>아침 8시 반에 알려 주기</span><input type="checkbox" id="alm" ${LS.get('alarm',false)?'checked':''}></label><p>그날 일정, 곧 끝나는 쿠폰, 다음 날 나갈 고정 지출을 한 번에 알려 줘요. 알릴 것이 없는 날은 조용해요.</p><p class="hint">휴대폰 절전 설정에 따라 조금 늦게 올 수 있어요.</p>`,b);
   if(p==='theme')sheet('화면 모드',`<div class="seg wide" role="group" aria-label="화면 모드">${[['','자동'],['light','밝게'],['dark','어둡게']].map(([v,n])=>`<button type="button" data-act="theme" data-v="${v}" aria-pressed="${modeOf()===v}">${n}</button>`).join('')}</div><p>자동은 ${APP&&APP.kind!=='web'?'휴대폰':'기기'}에서 정한 밝은 모드, 어두운 모드를 그대로 따라가요.</p><p class="hint">이 기기에만 적용돼요.</p>`,b);
+  if(p==='upd'){
+    const m=APP.updateMode(),r=G.up?.ready,keep='적어 둔 기록은 그대로 있어요.';
+    sheet(r?`새 버전 ${esc(G.up.v)}이 준비됐어요`:'자동 업데이트',`<p>${m==='auto'?`새 버전이 나오면 알아서 받아 두고, 앱을 나갈 때 저절로 바뀌어요. ${keep}`:m==='tap'?`새 버전이 나오면 알려 드려요. 누르면 바로 바뀌어요. ${keep}`:`켜 두면 새 버전이 나올 때마다 앱을 나갈 때 저절로 바뀌어요. ${keep}`}</p>${m==='allow'?'<p class="hint">휴대폰에서 처음 한 번만 ‘이 출처 허용’을 켜야 해요. 켠 다음 뒤로 가기를 눌러 돌아와 주세요.</p>':''}<div class="cap"><div><span>지금 버전</span><b>${esc(G.ver)}</b></div></div>
+    ${m==='allow'?`<button type="button" class="btn" data-act="upgo">${r?'허용하고 업데이트':'켜기'}</button>`:r?`<button type="button" class="btn" data-act="upgo">지금 업데이트</button>`:''}${r?'':`<button type="button" class="btn sub" data-act="upck">${ic('repeat')}새 버전 확인</button>`}`,b);
+  }
   if(p==='size'){const v=LS.get('size',0);sheet('글자 크기',`<div class="seg wide" role="group" aria-label="글자 크기">${['보통','크게','아주 크게'].map((n,i)=>`<button type="button" data-act="size" data-n="${i}" aria-pressed="${v===i}">${n}</button>`).join('')}</div><p>가계부에 적은 글자가 이 크기로 보여요.</p><p class="hint">이 기기에만 적용돼요. ${APP?'휴대폰':'아이폰은'} 설정에서 바꾼 글자 크기도 함께 따라가요.</p>`,b)}
   if(p==='budget')sheet('한 달에 얼마까지 쓸까요?',`<div class="f"><label for="am" class="vh">한 달에 쓸 돈</label><div class="amt"><label class="w"><input type="text" inputmode="numeric" id="am" placeholder="0" maxlength="17" value="${B.total?fmt(B.total):''}"></label><span>원</span></div><p class="hint">비워 두면 예산 막대가 보이지 않아요.</p></div><div class="f"><span class="lb">분류별 예산</span>${cats('exp').filter(c=>!c.off).map(c=>`<label class="li" style="min-height:3.5rem">${ic(c.i)}<span>${esc(c.n)}</span><input type="text" inputmode="numeric" class="bc" data-c="${esc(c.id)}" placeholder="안 정함" style="width:8.5rem;text-align:right" value="${B.cats?.[c.id]?fmt(B.cats[c.id]):''}"></label>`).join('')}</div>`,{...b,save:()=>{const o={};for(const i of $$('.bc',dlg))o[i.dataset.c]=num(i.value);save([['update','home/main',{budget:{total:num($('#am').value),cats:o}}]]);shut();toast('예산을 저장했어요',null,2200)}});
   if(p==='rules'){const cur=today().slice(0,7),L=RULE.filter(r=>!r.to||r.to>=cur);sheet('매달 기록',`${L.length?`<p class="num">매달 나가는 돈 <b>${won(sum(L,'exp'))}</b>, 들어오는 돈 <b>${won(sum(L,'inc'))}</b></p><div>${L.map(r=>{const c=r.t==='mov'?{n:'이체',i:'arrow-left-right'}:cat(r.t,r.c);return`<button type="button" class="row" data-act="rule" data-id="${esc(r.id)}">${tile(r.who,c.i)}<span class="tx"><b>${esc(r.m||c.n)}</b><span>매달 ${r.day}일, ${esc(c.n)}</span></span><span class="am num">${r.t==='inc'?'+':''}${fmt(r.amt)}</span></button>`}).join('')}</div>`:'<p>월세, 관리비, 구독료처럼 매달 같은 날 나가는 돈을 저절로 기록해요.</p><p class="mut">기록할 때 ‘매달 같은 날 저절로 기록’을 켜면 여기에 모여요.</p>'}`,b)}
@@ -1247,11 +1257,27 @@ async function sync(){
   }catch(e){if(C.k===k){console.warn('맞추기',e?.code??e);cst(errSt(e))}}
   finally{C.busy=false;if(C.again&&C.k)setTimeout(sync,150)}
 }
-// 공유 공간에 더 새로운 앱 설치 파일이 올라와 있으면 알려 준다
+// 자동 업데이트: 공유 공간에 더 새로운 설치 파일이 있으면 미리 받아 둔다. 설치는 앱을 나갈 때 휴대폰 쪽에서 한다
 const newer=(a,b)=>{const x=String(a||'').split('.').map(Number),y=String(b||'').split('.').map(Number);for(let i=0;i<3;i++)if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0);return false};
-async function news(){
-  if(APP.kind==='web'||Date.now()-(C.seen||0)<216e5)return;C.seen=Date.now();
-  try{const v=(await api({url:C.url},'state')).apk;if(!/^\d+(\.\d+){1,2}$/.test(v||'')||!newer(v,G.ver))return;G.newer=v;if(LS.get('told','')!==v&&S.phase==='app'&&!dlg.open){LS.set('told',v);toast(`새 버전 ${v}이 나왔어요`,['받기',ACT.upd],9000)}}catch{}
+const canUp=()=>!!APP&&APP.kind!=='web'&&!!(C.k?C.url:spaceUrl());
+async function news(now){
+  if(!canUp()||G.demo||(!now&&Date.now()-(C.seen||0)<18e5))return;C.seen=Date.now();const u=C.k?C.url:spaceUrl();
+  try{
+    const v=(await api({url:u},'state')).apk;
+    if(!/^\d+(\.\d+){1,2}$/.test(v||'')||!newer(v,G.ver)){G.up=null;if(now)toast('가장 새 버전을 쓰고 있어요');return upPage()}
+    if(G.up?.v!==v||!G.up.ready){G.up={v,ready:false};APP.update(u+'/salimjjak.apk',v);if(now)toast('새 버전을 받고 있어요')}upPage();
+  }catch(e){C.seen=0;if(now)toast('새 버전이 있는지 확인하지 못했어요. 인터넷 연결을 봐 주세요.')}
+}
+const upPage=()=>{paint();if(dlg.open&&F.k==='set'&&F.p==='upd')setSheet('upd')};
+// 휴대폰이 다 받았다고 알리면: 저절로 바뀔 수 없는 휴대폰에서만 단추를 보여 준다
+const upNow={get on(){return Date.now()-LS.get('upnow',0)<6e5},set on(v){LS.set('upnow',v?Date.now():0)}};   // 누른 지 10분 안이면 이어서 한다. 허용을 켤 때 앱이 다시 켜지기도 해서 저장해 둔다
+function gotUp(v){if(!v){C.seen=0;G.up=null;return upPage()}G.up={v,ready:true};upPage();if(upNow.on&&APP.updateMode()!=='allow')upGo()}
+const upBand=()=>G.up?.ready&&S.tab===HOME&&APP.updateMode()!=='auto'?`<div class="band"><span>새 버전 ${esc(G.up.v)}이 나왔어요.</span><button type="button" data-act="upd" data-k="upd">업데이트</button></div>`:'';
+// 업데이트를 누름: 허용이 필요하면 설정부터 열고, 돌아오면 이어서 설치한다
+function upGo(){
+  if(APP.updateMode()==='allow'){upNow.on=true;return APP.allow()}
+  upNow.on=false;if(!G.up?.ready)return setSheet('upd');
+  if(dlg.open)shut();toast('새 버전으로 바꾸고 있어요. 앱이 닫히면 다시 열어 주세요.',null,20000);APP.install();
 }
 // 사진: 올리지 않은 것은 올리고, 없는 것은 받아 온다. 한 번에 몇 장씩만
 async function pics(k){
@@ -1352,7 +1378,7 @@ function cloudPage(b,paste){
   let c='';if(paste)try{c=APP.clip()}catch{}const got=/#join=/.test(c)&&readLink(c)?.secret?c.match(/https?:\/\/\S+/)[0]:'',u=spaceUrl();
   const box=`<div class="f"><label for="cu">받은 초대 링크${u?'':'나 공유 공간 주소'}</label><input type="text" id="cu" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://" value="${esc(got)}"></div>`;
   const save=()=>{if(G.demo)return oops('예시를 끝낸 뒤에 연결할 수 있어요.');doJoin(readLink($('#cu').value),$('#sv'))};
-  if(paste||!u)return sheet(paste?'초대 링크로 시작하기':'둘이 함께 쓰기',`<p>${paste?'상대방에게 받은 링크를 붙여 넣으면 둘의 기록을 모두 받아 와요.':'둘만의 공유 공간에 연결하면, 한 사람이 적은 기록이 상대방 화면에도 바로 나타나요.'}</p>${box}${paste?'':`<p class="hint">기록은 이 기기에서 암호로 바꿔 보내요. 연결하기 전에는 아무것도 나가지 않아요.</p>${files}`}`,{...b,label:'연결하기',save});
+  if(paste||!u)return sheet(paste?'초대 링크로 시작하기':'둘이 함께 쓰기',`<p>${paste?'상대방에게 받은 링크를 붙여 넣으면 둘의 기록을 모두 받아 와요.':'둘만의 공유 공간에 연결하면, 한 사람이 적은 기록이 상대방 화면에도 바로 나타나요.'}</p>${box}${paste?'':`<p class="hint">기록은 이 기기에서 암호로 바꿔 보내요. 연결하기 전에는 기록이 나가지 않아요.</p>${files}`}`,{...b,label:'연결하기',save});
   sheet('둘이 함께 쓰기',`<p>초대 링크를 보내고 상대방이 열면, 서로 적은 것이 바로 나타나요.</p><button type="button" class="btn" data-act="invite">${ic('user-plus')}초대하기</button><p class="hint">${key}</p>${fold('받은 초대 링크로 들어가기',`${box}<button type="button" class="btn sub" data-act="joinl">연결하기</button>`)}${files}`,b);
   onSave=()=>{if($('#cu').value)ACT.joinl($('[data-act=joinl]'))};   // 자판의 '이동'을 눌러도 연결
 }
@@ -1376,7 +1402,7 @@ function webDisk(){
     rmImg(i){const u=pic.get(i);if(u)URL.revokeObjectURL(u);pic.delete(i);put('pics',i)},takeImg:i=>pic.has(i),
     url(i){if(!pic.has(i))return'';const u=pic.get(i);if(u)return u;const q=db.transaction('pics').objectStore('pics').get(i);q.onsuccess=()=>{if(q.result&&!pic.get(i)){pic.set(i,URL.createObjectURL(q.result));paint();for(const e of $$(`img[data-i="${i}"]`))e.src=pic.get(i)}};return'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='},
     async ready(i){if(pic.get(i))return pic.get(i);const b=await new Promise(r=>{const q=db.transaction('pics').objectStore('pics').get(i);q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)});if(!b)return'';pic.set(i,URL.createObjectURL(b));return pic.get(i)},
-    env:()=>JSON.stringify({v:'1.2',fs:1}),clip:()=>'',remind(){},askNotify(){},
+    env:()=>JSON.stringify({v:'1.3',fs:1}),clip:()=>'',remind(){},askNotify(){},
     inbox:()=>inboxText,clearInbox(){inboxText=''},
     pick(){const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=async()=>{if(!i.files[0])return;inboxText=await i.files[0].text();inbox()};i.click()},
     backup(n,j){down(n.replace(/\.zip$/,'.json'),new Blob([j],{type:'application/json'}));setTimeout(()=>__app('saved','1'),50)},
@@ -1466,7 +1492,7 @@ const flipW=w=>w==='a'?'b':w==='b'?'a':w;
 function flip(p,d){
   if(!isO(d))return d;const n={...d};for(const k of['who','by'])if(k in n)n[k]=flipW(n[k]);
   if(isO(n.used))n.used={...n.used,by:flipW(n.used.by)};if(Array.isArray(n.old))n.old=n.old.map(o=>({...o,who:flipW(o?.who)}));
-  if(p==='home/main'&&isO(n.names))n.names={a:n.names.b,b:n.names.a};return n;
+  if(p==='home/main'){if(isO(n.names))n.names={a:n.names.b,b:n.names.a};if('swap'in n)n.swap=!n.swap}return n;
 }
 const devId=()=>{let d=LS.get('dev','');if(!d){d=uid()+uid();LS.set('dev',d)}return d};
 const packName=w=>`살림짝_${(w||'기록').replace(/[^\w가-힣]/g,'')}_${today().replace(/-/g,'')}.zip`;
@@ -1521,11 +1547,14 @@ let saved=null;
 // 휴대폰 쪽에서 부르는 곳
 window.__app=(k,v)=>{
   if(k==='inbox')inbox();else if(k==='bad')toast(v||'파일을 읽지 못했어요.',null,5000);else if(k==='text')fromText(v);
-  else if(k==='link')gotLink(v);else if(k==='resume')wake();
+  else if(k==='link')gotLink(v);else if(k==='resume'){wake();news();if(upNow.on&&canUp()&&APP.updateMode()!=='allow'){if(G.up?.ready)upGo();else if(G.up===null){upNow.on=false;toast('자동 업데이트를 켰어요')}}upPage()}
+  else if(k==='update')gotUp(v);else if(k==='upfail'){$('#toast')?.remove();if(v!=='stop')toast('업데이트하지 못했어요. 나중에 다시 해 볼게요.',null,5000);upPage()}
   else if(k==='theme'){TM.host=v;theme()}else if(k==='scale'){G.fs=+v||1;scale()}
   else if(k==='saved'){const f=saved;saved=null;f?.(v==='1')}
   else if(k==='notify'){LS.set('alarm',v==='1');remind();if(dlg.open&&F.p==='alarm')setSheet('alarm');if(v!=='1')toast('알림이 꺼져 있어요. 휴대폰 설정에서 살림짝 알림을 켜 주세요.',null,5000)}
 };
+// 앱을 나갈 때 설치해도 되는지: 적던 것이 있으면 안 된다
+window.__idle=()=>!dlg.open&&S.phase!=='boot'&&!G.demo&&!inviting&&!C.busy;
 // 뒤로 가기: 열린 창을 닫고, 첫 화면이 아니면 첫 화면으로
 window.__back=()=>{if(dlg.open){dlg.dispatchEvent(new Event('cancel',{cancelable:true}));return true}if(S.phase==='app'&&S.tab!==HOME){go(HOME);return true}if(G.demo){ACT.undemo();return true}return false};
 async function bootApp(){
@@ -1539,6 +1568,9 @@ async function bootApp(){
   try{G.db=appStore(APP)}catch(e){console.warn(e);S.phase='nodb';return paint()}
   connect(G.db,false);const c=G.db.local('cloud');if(c?.secret)startCloud(c);
   if(web){await new Promise(r=>setTimeout(r,30));return webEntry(c)}
+  // 새 버전으로 바뀐 뒤 처음 열었으면 알려 준다
+  const was=LS.get('ver','');LS.set('ver',G.ver);if(was&&newer(G.ver,was)&&!E.link&&!E.inbox&&!E.text)setTimeout(()=>{if(!dlg.open)toast(`${G.ver}로 업데이트했어요`,null,3500)},900);
+  if(!web)setTimeout(news,2500);
   setTimeout(()=>{if(E.link)gotLink(E.link);else if(E.inbox)inbox();else if(E.text)fromText(E.text)},400);
 }
 
@@ -1552,7 +1584,7 @@ const ACT={
   invite(b){inviteNow(b)},joinl(b){if(G.demo)return oops('예시를 끝낸 뒤에 연결할 수 있어요.');doJoin(readLink($('#cu').value),b)},syn(){cst('busy');sync();wire()},
   cut(){ask('이 기기의 연결을 끊을까요? 여기 있는 기록은 그대로 남고, 초대 링크로 다시 연결할 수 있어요.','끊기',()=>{stopCloud();shut();paint();toast('연결을 끊었어요')})},
   wipe(){ask('공유 공간의 기록을 모두 지울까요? 되돌릴 수 없어요. 두 기기에 있는 기록은 그대로 남지만 더는 맞춰지지 않아요.','모두 지우기',async()=>{try{await api(C,'home',{m:'DELETE'});stopCloud();shut();paint();toast('공유 공간을 비웠어요')}catch(e){oops('지우지 못했어요. 인터넷 연결을 확인하고 다시 해 주세요.')}})},
-  inl(){F={};cloudPage({},true)},upd(){location.href=C.url+'/salimjjak.apk'},
+  inl(){F={};cloudPage({},true)},upd(){if(APP.updateMode()==='allow')return setSheet('upd');upGo()},upgo(){upGo()},upck(){news(true)},
   here(){G.here=true;S.phase='boot';webEntry(null)},paste(){const l=readLink($('#pk').value);if(!l?.secret){const e=$('#perr');e.textContent='상대방에게 받은 초대 링크를 그대로 붙여 넣어 주세요.';e.hidden=false;return}G.hold=true;S.phase='boot';paint();doJoin(l).then(ok=>{if(!ok){G.hold=false;S.phase='need';paint()}})},retry(){S.phase='boot';paint();webEntry(G.db.local('cloud'))},
   async lic(){const t=await fetch('/licenses.txt').then(r=>r.text()).catch(()=>'');F={k:'lic'};sheet('글꼴과 도구 사용권',`<pre style="white-space:pre-wrap;font:inherit;font-size:.8125rem;margin:0">${esc(t)}</pre>`,{back:'_'})},
   async move(b){b.disabled=true;try{await webPack()}catch(e){if(e?.code!=='declined'){console.warn(e);oops('파일을 만들지 못했어요. 잠시 뒤에 다시 해 주세요.')}}b.disabled=false},
@@ -1581,6 +1613,7 @@ const ACT={
   use(){const c=F.c,u=c.used?null:{by:G.me||'a',on:today()};save([['update','cards/'+c.id,{used:u}]]);shut();toast(u?'다 쓴 쿠폰으로 옮겼어요':'다시 쓸 수 있는 쿠폰이에요',['되돌리기',()=>save([['update','cards/'+c.id,{used:c.used||null}]])],6000)},
   edc(){const c=F.c;onShut=null;cardSheet(c)},async cpno(){try{await navigator.clipboard.writeText(String(F.c.no));toast('번호를 복사했어요',null,2000)}catch{toast('복사하지 못했어요. 번호를 길게 눌러 주세요.')}},
   unimg(){if(F.newImg===F.img){dropImg(F.newImg);F.newImg=''}F.img='';F.dirty=true;$('#ph').innerHTML=photoIn()},zoom(b){const i=$('img',b);i.style.cssText=i.style.width?'':'width:100%;height:auto;max-height:24rem;object-fit:contain'},
+  swap(){const v=!G.home.swap;G.home={...G.home,swap:v};save([['update','home/main',{swap:v}]]);paint()},
   theme(b){const m=b.dataset.v;LS.set('theme',m);if(APP&&APP.kind!=='web')APP.theme(m);theme();press('[data-act=theme]',b)},
   size(b){LS.set('size',+b.dataset.n);scale();F={};setSheet('size')},ctt(b){F.ct=b.dataset.v;catsPage({back:'_'})},ced(b){catSheet(F.ct||'exp',b.dataset.id)},gi(b){F.i=b.dataset.i;press('[data-act=gi]',b)},
   cup(){const t=F.ct,l=cats(t).map(x=>({...x})),i=l.findIndex(x=>x.id===F.id);if(i>0){[l[i-1],l[i]]=[l[i],l[i-1]];setCats(t,l)}F={ct:t};setSheet2()},coff(){const t=F.ct;setCats(t,cats(t).map(x=>x.id===F.id?{...x,off:!x.off}:x));F={ct:t};setSheet2()},
