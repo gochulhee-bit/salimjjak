@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "salimjjak",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-17",
+  // 화면 파일. /api/ 로 시작하는 주소만 서버 코드가 받는다
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  // 둘의 기록을 보관하는 저장 공간. 따로 만들 필요 없이 올릴 때 함께 생긴다
+  "durable_objects": { "bindings": [{ "name": "HOME", "class_name": "Home" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Home"] }]
+}
