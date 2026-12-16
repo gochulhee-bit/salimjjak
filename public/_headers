@@ -6,3 +6,12 @@
 
 /salimjjak.apk
   Content-Type: application/vnd.android.package-archive
+
+/privacy
+  ! X-Robots-Tag
+
+/terms
+  ! X-Robots-Tag
+
+/help
+  ! X-Robots-Tag

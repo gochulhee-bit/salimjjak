@@ -178,6 +178,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:0;border
 .f{display:grid;gap:7px;align-content:start}
 .f>label,.f>.lb{font-size:.9375rem;font-weight:650;color:var(--mut)}
 .hint{font-size:.875rem;color:var(--mut)}
+.links{display:flex;flex-wrap:wrap;gap:0 18px}.links .lnk{min-height:2.5rem;font-size:.875rem}
+.agree{text-align:center}.agree .lnk{display:inline;min-height:0}
 .err{color:var(--bad);font-size:.9375rem;font-weight:650}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .tog{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:3rem;cursor:pointer;font-weight:600}
@@ -931,14 +933,14 @@ function hello(){
     if(!isAnd)return box(t,'카카오톡 안에서는 기록이 남지 않아요. 사파리에서 열어 주세요.',`<a class="btn" href="${esc(outLink())}">사파리에서 열기</a><p class="hint">열리지 않으면 화면 구석의 메뉴에서 ‘다른 브라우저로 열기’를 눌러 주세요.</p>`);
     const none=location.search==='?app=none',first=!G.key||none,app=c=>`<a class="btn${c}" href="${esc(appLink(G.key))}">앱에서 열기</a>`,get=c=>`<a class="btn${c}" href="/salimjjak.apk" download>앱 설치하기</a>`;
     return box(none?'앱을 먼저 설치해 주세요':t,none?'이 휴대폰에는 아직 살림짝 앱이 없어요. 설치한 뒤에 ‘앱에서 열기’를 눌러 주세요.':G.key?'살림짝 앱이 있으면 앱에서 열고, 없으면 먼저 설치해 주세요.':'앱을 설치하고 두 사람 이름을 적으면 둘만의 공간이 생겨요.',
-      inKakao?`${app('')}<a class="btn sub" href="${esc(outLink())}">크롬에서 열기</a><p class="hint">카카오톡 안에서는 앱을 내려받지 못할 수 있어요. 크롬에서 열어 설치해 주세요.</p>`:`${first?get('')+app(' sub'):app('')+get(' sub')}<button type="button" class="btn line" data-act="here">설치하지 않고 여기서 쓰기</button>`);
+      (inKakao?`${app('')}<a class="btn sub" href="${esc(outLink())}">크롬에서 열기</a><p class="hint">카카오톡 안에서는 앱을 내려받지 못할 수 있어요. 크롬에서 열어 설치해 주세요.</p>`:`${first?get('')+app(' sub'):app('')+get(' sub')}<button type="button" class="btn line" data-act="here">설치하지 않고 여기서 쓰기</button>`)+agree());
   }
-  if(S.phase==='need')return box('초대 링크로 들어가기','먼저 쓰기 시작한 사람에게 받은 링크를 붙여 넣어 주세요.',`<div class="f"><label for="pk">받은 초대 링크</label><input type="text" id="pk" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="링크 붙여넣기"></div><p class="err" id="perr" hidden></p><button type="button" class="btn" data-act="paste">들어가기</button><button type="button" class="btn line" data-act="fresh">링크 없이 처음 시작하기</button>`);
+  if(S.phase==='need')return box('초대 링크로 들어가기','먼저 쓰기 시작한 사람에게 받은 링크를 붙여 넣어 주세요.',`<div class="f"><label for="pk">받은 초대 링크</label><input type="text" id="pk" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="링크 붙여넣기"></div><p class="err" id="perr" hidden></p><button type="button" class="btn" data-act="paste">들어가기</button><button type="button" class="btn line" data-act="fresh">링크 없이 처음 시작하기</button>${agree()}`);
   return`<div class="hello"><form id="hf" autocomplete="off"><div>${art()}<h1>함께 쓸 두 사람의<br>이름을 알려 주세요</h1><p class="mut" style="margin-top:6px">일정과 가계부, 쿠폰을 둘이 같이 쓰게 돼요.</p></div>
   <div class="nm">${sw('a')}<input type="text" id="ha" maxlength="8" placeholder="한 사람 이름" aria-label="한 사람 이름" value="${esc(HN.a)}"></div>
   <div class="nm">${sw('b')}<input type="text" id="hb" maxlength="8" placeholder="다른 사람 이름" aria-label="다른 사람 이름" value="${esc(HN.b)}"></div>
   <div class="f"><span class="lb" id="hwl">지금 이 기기를 쓰는 사람</span><div class="who3" role="group" aria-labelledby="hwl"><button type="button" data-act="hme" data-w="a" aria-pressed="${HN.me==='a'}">${sw('a')}<span>${esc(HN.a)||'위 사람'}</span></button><button type="button" data-act="hme" data-w="b" aria-pressed="${HN.me==='b'}">${sw('b')}<span>${esc(HN.b)||'아래 사람'}</span></button></div></div>
-  <p class="err" id="herr" hidden></p><button class="btn">시작하기</button>${APP?`<button type="button" class="btn sub" data-act="inl">초대 링크로 시작하기</button>${APP.kind==='web'?'':'<button type="button" class="btn line" data-act="opn">받은 파일이나 백업으로 시작하기</button>'}`:''}${demo}</form></div>`;
+  <p class="err" id="herr" hidden></p><button class="btn">시작하기</button>${APP?`<button type="button" class="btn sub" data-act="inl">초대 링크로 시작하기</button>${APP.kind==='web'?'':'<button type="button" class="btn line" data-act="opn">받은 파일이나 백업으로 시작하기</button>'}`:''}${demo}${APP?agree():''}</form></div>`;
 }
 
 /* ---------- 시트 ---------- */
@@ -1136,7 +1138,7 @@ function showCard(c){
 function setSheet(p=''){
   const h=G.home,B=h.budget||{};F={k:'set',p};
   const li=(page,i,t,s)=>`<li><button type="button" class="li" data-act="set" data-p="${page}"><span class="tile no">${ic(i)}</span><span><b>${t}</b><small>${s}</small></span>${ic('chevron-right')}</button></li>`;
-  if(!p)return sheet('설정',`<ul>${li('names','users','두 사람',`${esc(nm('a'))}, ${esc(nm('b'))} (이 기기는 ${esc(nm(G.me||'a'))})`)}${APP?`<li><button type="button" class="li" data-act="invite"><span class="tile no">${ic('user-plus')}</span><span><b>초대하기</b><small>링크를 보내면 바로 함께 써요</small></span>${ic('chevron-right')}</button></li>`+li('sync','arrow-left-right','둘이 함께 쓰기',CTEXT[C.st]):li('share','user-plus','함께 쓰기','상대방 기기에서도 열기')}${APP&&APP.kind!=='web'?li('alarm','bell','아침 알림',LS.get('alarm',false)?'켜져 있어요':'꺼져 있어요'):''}${li('budget','piggy-bank','예산',B.total?`한 달 ${won(B.total)}`:'아직 정하지 않았어요')}${li('rules','repeat','매달 기록',`${RULE.filter(r=>!r.to||r.to>=today().slice(0,7)).length}개가 저절로 기록돼요`)}${li('cats','sliders-horizontal','분류','이름과 그림 바꾸기, 새로 만들기')}${li('theme','sun-moon','화면 모드',{light:'밝게',dark:'어둡게'}[modeOf()]||'자동')}${li('size','eye','글자 크기',['보통','크게','아주 크게'][LS.get('size',0)]||'보통')}${canUp()?li('upd','rotate-ccw','자동 업데이트',G.up?.ready?`새 버전 ${esc(G.up.v)}이 준비됐어요`:{auto:'켜져 있어요',tap:'새 버전이 나오면 알려 드려요',allow:'꺼져 있어요'}[APP.updateMode()]):''}${li('out','download',APP?'백업과 내보내기':'내보내기',APP?'파일로 보관하고 되살리기':'엑셀 파일, 앱으로 옮기기')}</ul>${APP?`<p class="hint">살림짝 ${esc(G.ver)}. ${C.k?'기록은 이 기기와 둘만의 공유 공간에 저장돼요.':'기록은 이 기기 안에만 저장돼요.'} <button type="button" class="lnk" data-act="lic" style="min-height:2rem;font-size:.875rem">글꼴과 도구 사용권</button></p>`:''}`);
+  if(!p)return sheet('설정',`<ul>${li('names','users','두 사람',`${esc(nm('a'))}, ${esc(nm('b'))} (이 기기는 ${esc(nm(G.me||'a'))})`)}${APP?`<li><button type="button" class="li" data-act="invite"><span class="tile no">${ic('user-plus')}</span><span><b>초대하기</b><small>링크를 보내면 바로 함께 써요</small></span>${ic('chevron-right')}</button></li>`+li('sync','arrow-left-right','둘이 함께 쓰기',CTEXT[C.st]):li('share','user-plus','함께 쓰기','상대방 기기에서도 열기')}${APP&&APP.kind!=='web'?li('alarm','bell','아침 알림',LS.get('alarm',false)?'켜져 있어요':'꺼져 있어요'):''}${li('budget','piggy-bank','예산',B.total?`한 달 ${won(B.total)}`:'아직 정하지 않았어요')}${li('rules','repeat','매달 기록',`${RULE.filter(r=>!r.to||r.to>=today().slice(0,7)).length}개가 저절로 기록돼요`)}${li('cats','sliders-horizontal','분류','이름과 그림 바꾸기, 새로 만들기')}${li('theme','sun-moon','화면 모드',{light:'밝게',dark:'어둡게'}[modeOf()]||'자동')}${li('size','eye','글자 크기',['보통','크게','아주 크게'][LS.get('size',0)]||'보통')}${canUp()?li('upd','rotate-ccw','자동 업데이트',G.up?.ready?`새 버전 ${esc(G.up.v)}이 준비됐어요`:{auto:'켜져 있어요',tap:'새 버전이 나오면 알려 드려요',allow:'꺼져 있어요'}[APP.updateMode()]):''}${li('out','download',APP?'백업과 내보내기':'내보내기',APP?'파일로 보관하고 되살리기':'엑셀 파일, 앱으로 옮기기')}</ul>${APP?`<p class="hint">살림짝 ${esc(G.ver)}. ${C.k?'기록은 이 기기와 둘만의 공유 공간에 저장돼요.':'기록은 이 기기 안에만 저장돼요.'}</p><div class="links">${spaceUrl()?doc('privacy','개인정보 처리방침')+doc('terms','이용 약관')+doc('help','문의와 신고'):''}<button type="button" class="lnk" data-act="lic">글꼴과 도구 사용권</button></div>`:''}`);
   const b={back:'_'};
   if(p==='names')sheet('두 사람',`<div class="f"><label for="na">${sw('a')} 첫 번째 사람</label><input type="text" id="na" maxlength="8" value="${esc(nm('a'))}"></div><div class="f"><label for="nb">${sw('b')} 두 번째 사람</label><input type="text" id="nb" maxlength="8" value="${esc(nm('b'))}"></div>${G.ro?'':`<button type="button" class="btn sub" data-act="swap">${ic('arrow-left-right')}두 사람 색 서로 바꾸기</button>`}<div class="f"><label for="me">이 기기를 쓰는 사람</label><select id="me">${['a','b'].map(w=>`<option value="${w}" ${G.me===w?'selected':''}>${esc(nm(w))}</option>`).join('')}</select><p class="hint">기록할 때 이 사람이 먼저 골라져 있어요.</p></div>`,{...b,save:()=>{const a=$('#na').value.trim(),c=$('#nb').value.trim();if(!a||!c)return oops('두 사람 이름을 모두 적어 주세요.');G.me=$('#me').value;if(!G.demo)LS.set('me',G.me);if(!G.ro)save([['update','home/main',{names:{a,b:c},...(G.uid?{members:{[G.uid]:G.me}}:{})}]]);setSheet();paint()}});
   if(p==='share'){sheet('함께 쓰기',`<p>상대방도 Claude 계정이 있으면 같은 가계부를 함께 쓸 수 있어요.</p><ol style="padding-left:1.25rem;display:grid;gap:8px"><li>이 앱의 공유 메뉴를 열어 상대방 이메일을 넣어요.</li><li>권한을 <b>편집자</b>로 골라요. 보기 권한이나 공개 링크로는 함께 쓸 수 없어요.</li><li>상대방이 링크를 열고 자기 이름을 고르면 끝이에요.</li></ol><claude-share hidden><button type="button" class="btn" style="width:100%">${ic('user-plus')}공유 메뉴 열기</button></claude-share><p class="hint">링크를 모두에게 공개해도 초대받지 않은 바깥 사람에게는 기록이 보이지 않아요. 회사나 단체용 Claude를 쓴다면 같은 곳 사람에게는 보일 수 있으니 공개하지 마세요.</p>`,b)}
@@ -1211,6 +1213,8 @@ const C={url:'',secret:'',since:0,up:0,born:'',pu:[],has:null,n:0,at:0,st:'off',
 const SES=uid()+uid();
 // 초대하기를 누르면 여는 공간. 안드로이드 앱에는 만들 때 주소를 넣어 두고, 링크로 연 화면은 자기 주소를 쓴다
 const SPACE='',spaceUrl=()=>APP?.kind==='web'?location.origin:/^https:\/\/[\w.-]+\.workers\.dev$/.test(SPACE)?SPACE:'';
+// 개인정보 처리방침, 이용 약관, 문의: 공유 공간 주소에 있는 안내 페이지
+const doc=(p,t)=>`<a class="lnk" href="${spaceUrl()}/${p}" target="_blank" rel="noopener">${t}</a>`,agree=()=>spaceUrl()?`<p class="hint agree">쓰기 시작하면 ${doc('terms','이용 약관')}과 ${doc('privacy','개인정보 처리방침')}에 동의하게 돼요.</p>`:'';
 const TE=new TextEncoder(),TD=new TextDecoder();
 const b64=b=>{const u=new Uint8Array(b);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)};
 const unb=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
@@ -1261,7 +1265,8 @@ async function sync(){
 }
 // 자동 업데이트: 공유 공간에 더 새로운 설치 파일이 있으면 미리 받아 둔다. 설치는 앱을 나갈 때 휴대폰 쪽에서 한다
 const newer=(a,b)=>{const x=String(a||'').split('.').map(Number),y=String(b||'').split('.').map(Number);for(let i=0;i<3;i++)if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0);return false};
-const canUp=()=>!!APP&&APP.kind!=='web'&&!!(C.k?C.url:spaceUrl());
+// 구글 플레이로 깐 앱(store)은 플레이 스토어가 바꿔 주므로 여기서 확인하지 않는다
+const canUp=()=>!!APP&&APP.kind!=='web'&&APP.updateMode()!=='store'&&!!(C.k?C.url:spaceUrl());
 async function news(now){
   if(!canUp()||G.demo||(!now&&Date.now()-(C.seen||0)<18e5))return;C.seen=Date.now();const u=C.k?C.url:spaceUrl();
   try{
