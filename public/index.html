@@ -280,7 +280,8 @@ label.li:active{background:none}
 .axis b{color:var(--ink)}
 .cap{margin-top:14px;padding:14px 16px;background:var(--soft);border-radius:18px;display:grid;gap:6px;font-size:.9375rem}
 .cap div{display:flex;justify-content:space-between;gap:12px}
-.cap div>span:first-child{display:inline-flex;align-items:center;gap:7px}
+.cap div>span:first-child{display:inline-flex;align-items:center;gap:7px;overflow-wrap:normal}
+.cap div>.num{flex:none}
 .cap .h{font-weight:750;font-size:1rem}
 table{border-collapse:collapse;width:100%;font-size:.875rem;font-variant-numeric:tabular-nums}
 th,td{padding:9px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
@@ -925,19 +926,19 @@ function hello(){
   if(S.phase==='nodb'&&APP)return APP.kind==='web'?box('이 창에는 기록을 저장할 수 없어요','비공개 창이라면 보통 창에서 다시 열어 주세요.'):box('저장해 둔 기록을 열지 못했어요','휴대폰을 껐다 켠 뒤 다시 열어 주세요. 앱을 지우면 기록도 사라지니 지우지 마세요.');
   if(S.phase==='nodb')return box('저장 공간에 연결하지 못했어요','Claude에 로그인한 상태로 다시 열면 둘의 기록을 저장할 수 있어요.',demo);
   if(S.phase==='noauth')return box('아직 초대받지 않았어요','이 앱을 만든 사람에게 공유 메뉴에서 이메일로 초대하고, 권한을 편집자로 골라 달라고 해 주세요. 공개 링크만으로는 함께 쓸 수 없어요.',`<button type="button" class="btn" data-act="again">초대받았어요, 다시 열기</button>${demo}`);
-  if(S.phase==='nonet')return box('인터넷에 연결하지 못했어요','연결을 확인하고 다시 열어 주세요.',`<button type="button" class="btn" data-act="retry">다시 열기</button>`);
   if(S.phase==='open'){
-    const t=G.key?'살림짝에 초대받았어요':'둘만의 공유 공간이에요';
+    const t=G.key?'살림짝에 초대받았어요':'둘이 함께 쓰는 일정과 가계부';
     if(!isAnd)return box(t,'카카오톡 안에서는 기록이 남지 않아요. 사파리에서 열어 주세요.',`<a class="btn" href="${esc(outLink())}">사파리에서 열기</a><p class="hint">열리지 않으면 화면 구석의 메뉴에서 ‘다른 브라우저로 열기’를 눌러 주세요.</p>`);
-    const none=location.search==='?app=none';
-    return box(none?'앱을 먼저 설치해 주세요':t,none?'이 휴대폰에는 아직 살림짝 앱이 없어요. 설치한 뒤에 ‘앱에서 열기’를 눌러 주세요.':'살림짝 앱이 있으면 앱에서 열고, 없으면 먼저 설치해 주세요.',`<a class="btn${none?' sub':''}" href="${esc(appLink(G.key))}">앱에서 열기</a>${inKakao?`<a class="btn sub" href="${esc(outLink())}">크롬에서 열기</a><p class="hint">카카오톡 안에서는 앱을 내려받지 못할 수 있어요. 크롬에서 열어 설치해 주세요.</p>`:`<a class="btn${none?'':' sub'}" href="/salimjjak.apk" download>앱 설치하기</a><button type="button" class="btn line" data-act="here">설치하지 않고 여기서 쓰기</button>`}`);
+    const none=location.search==='?app=none',first=!G.key||none,app=c=>`<a class="btn${c}" href="${esc(appLink(G.key))}">앱에서 열기</a>`,get=c=>`<a class="btn${c}" href="/salimjjak.apk" download>앱 설치하기</a>`;
+    return box(none?'앱을 먼저 설치해 주세요':t,none?'이 휴대폰에는 아직 살림짝 앱이 없어요. 설치한 뒤에 ‘앱에서 열기’를 눌러 주세요.':G.key?'살림짝 앱이 있으면 앱에서 열고, 없으면 먼저 설치해 주세요.':'앱을 설치하고 두 사람 이름을 적으면 둘만의 공간이 생겨요.',
+      inKakao?`${app('')}<a class="btn sub" href="${esc(outLink())}">크롬에서 열기</a><p class="hint">카카오톡 안에서는 앱을 내려받지 못할 수 있어요. 크롬에서 열어 설치해 주세요.</p>`:`${first?get('')+app(' sub'):app('')+get(' sub')}<button type="button" class="btn line" data-act="here">설치하지 않고 여기서 쓰기</button>`);
   }
-  if(S.phase==='need')return box('초대 링크로 열어 주세요','두 사람만 들어올 수 있는 공간이에요. 먼저 쓰기 시작한 사람에게 초대 링크를 받아 여세요.',`<div class="f"><label for="pk">받은 초대 링크</label><input type="text" id="pk" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="링크 붙여넣기"></div><p class="err" id="perr" hidden></p><button type="button" class="btn" data-act="paste">들어가기</button>`);
+  if(S.phase==='need')return box('초대 링크로 들어가기','먼저 쓰기 시작한 사람에게 받은 링크를 붙여 넣어 주세요.',`<div class="f"><label for="pk">받은 초대 링크</label><input type="text" id="pk" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="링크 붙여넣기"></div><p class="err" id="perr" hidden></p><button type="button" class="btn" data-act="paste">들어가기</button><button type="button" class="btn line" data-act="fresh">링크 없이 처음 시작하기</button>`);
   return`<div class="hello"><form id="hf" autocomplete="off"><div>${art()}<h1>함께 쓸 두 사람의<br>이름을 알려 주세요</h1><p class="mut" style="margin-top:6px">일정과 가계부, 쿠폰을 둘이 같이 쓰게 돼요.</p></div>
   <div class="nm">${sw('a')}<input type="text" id="ha" maxlength="8" placeholder="한 사람 이름" aria-label="한 사람 이름" value="${esc(HN.a)}"></div>
   <div class="nm">${sw('b')}<input type="text" id="hb" maxlength="8" placeholder="다른 사람 이름" aria-label="다른 사람 이름" value="${esc(HN.b)}"></div>
   <div class="f"><span class="lb" id="hwl">지금 이 기기를 쓰는 사람</span><div class="who3" role="group" aria-labelledby="hwl"><button type="button" data-act="hme" data-w="a" aria-pressed="${HN.me==='a'}">${sw('a')}<span>${esc(HN.a)||'위 사람'}</span></button><button type="button" data-act="hme" data-w="b" aria-pressed="${HN.me==='b'}">${sw('b')}<span>${esc(HN.b)||'아래 사람'}</span></button></div></div>
-  <p class="err" id="herr" hidden></p><button class="btn">시작하기</button>${APP?.kind==='web'?'':APP?`<button type="button" class="btn sub" data-act="inl">초대 링크로 시작하기</button><button type="button" class="btn line" data-act="opn">받은 파일이나 백업으로 시작하기</button>`:''}${demo}</form></div>`;
+  <p class="err" id="herr" hidden></p><button class="btn">시작하기</button>${APP?`<button type="button" class="btn sub" data-act="inl">초대 링크로 시작하기</button>${APP.kind==='web'?'':'<button type="button" class="btn line" data-act="opn">받은 파일이나 백업으로 시작하기</button>'}`:''}${demo}</form></div>`;
 }
 
 /* ---------- 시트 ---------- */
@@ -1204,7 +1205,7 @@ async function csv(range){
   try{await navigator.clipboard.writeText(txt.slice(1));toast('파일로 저장할 수 없어서 내용을 복사했어요. 엑셀에 붙여 넣으세요.',null,6000)}catch{oops('여기서는 파일을 저장할 수 없어요. 브라우저에서 열어 다시 해 주세요.')}
 }
 
-/* ---------- 둘만의 공유 공간(Cloudflare): 기록은 여기서 암호로 바꾼 뒤에만 나간다 ---------- */
+/* ---------- 둘만의 공유 공간(Cloudflare): 쌍마다 하나씩 따로 있고, 기록은 여기서 암호로 바꾼 뒤에만 나간다 ---------- */
 const C={url:'',secret:'',since:0,up:0,born:'',pu:[],has:null,n:0,at:0,st:'off',k:null,busy:false,again:false,ws:null,retry:0};
 // 켤 때마다 새로 정하는 이름표: 내가 방금 보낸 것을 되받지 않으려고 쓴다. 저장해 두면 백업으로 옮긴 새 휴대폰과 겹칠 수 있다
 const SES=uid()+uid();
@@ -1214,10 +1215,11 @@ const TE=new TextEncoder(),TD=new TextDecoder();
 const b64=b=>{const u=new Uint8Array(b);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)};
 const unb=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 const b64u=b=>b64(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-const SECRET=/^[\w-]{43}$/;
+// 열쇠 앞에 2가 붙어 있으면 쌍마다 따로 여는 공간, 없으면 1.3까지 쓰던 하나뿐인 공간이다
+const SECRET=/^2?[\w-]{43}$/,own=s=>s?.length===44,apiUrl=c=>`${c.url}/api/${own(c.secret)?'2/':''}`,newKey=()=>'2'+b64u(crypto.getRandomValues(new Uint8Array(32)));
 // 열쇠 하나에서 세 가지를 만든다: 들어갈 때 쓰는 표, 내용을 잠그는 열쇠, 기록 이름을 가리는 열쇠
 async function mkKeys(secret){
-  const S1=crypto.subtle,base=await S1.importKey('raw',unb(secret),'HKDF',false,['deriveBits']),d=i=>S1.deriveBits({name:'HKDF',hash:'SHA-256',salt:new Uint8Array(0),info:TE.encode('salimjjak '+i)},base,256);
+  const S1=crypto.subtle,base=await S1.importKey('raw',unb(secret.slice(-43)),'HKDF',false,['deriveBits']),d=i=>S1.deriveBits({name:'HKDF',hash:'SHA-256',salt:new Uint8Array(0),info:TE.encode('salimjjak '+i)},base,256);
   return{token:b64u(await d('token')),enc:await S1.importKey('raw',await d('enc'),'AES-GCM',false,['encrypt','decrypt']),mac:await S1.importKey('raw',await d('id'),{name:'HMAC',hash:'SHA-256'},false,['sign']),ids:new Map()};
 }
 async function idOf(k,p){let i=k.ids.get(p);if(!i){i=b64u(await crypto.subtle.sign('HMAC',k.mac,TE.encode(p))).slice(0,32);k.ids.set(p,i)}return i}
@@ -1228,15 +1230,15 @@ async function unseal(k,[id,t,body]){try{const[p,d]=JSON.parse(TD.decode(await u
 
 async function api(c,p,o={}){
   const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),o.ms||25000);let r;
-  try{r=await fetch(`${c.url}/api/${p}`,{method:o.m||'GET',headers:{...(c.k?{authorization:'Bearer '+c.k.token}:{}),...(typeof o.body==='string'?{'content-type':'application/json'}:{})},body:o.body,signal:ctl.signal,cache:'no-store',credentials:'omit'});if(!r.ok)throw{code:r.status};return o.bin?await r.arrayBuffer():await r.json()}
+  try{r=await fetch(apiUrl(c)+p,{method:o.m||'GET',headers:{...(c.k?{authorization:'Bearer '+c.k.token}:{}),...(typeof o.body==='string'?{'content-type':'application/json'}:{})},body:o.body,signal:ctl.signal,cache:'no-store',credentials:'omit'});if(!r.ok)throw{code:r.status};return o.bin?await r.arrayBuffer():await r.json()}
   catch(e){throw r&&!r.ok?{code:r.status}:{code:0}}finally{clearTimeout(tm)}
 }
 const keep=()=>G.db.setLocal('cloud',C.k?{url:C.url,secret:C.secret,since:C.since,up:C.up,born:C.born,n:C.n,pu:C.pu}:null);
-const CTEXT={off:'연결하지 않았어요',ok:'맞춰져 있어요',busy:'맞추는 중이에요',wait:'인터넷이 연결되면 저절로 맞춰져요',locked:'공유가 끊겼어요. 초대 링크를 다시 받아 주세요',full:'공유 공간이 가득 찼어요',slow:'공유 공간이 잠시 쉬고 있어요. 나중에 저절로 다시 맞춰져요',clock:'이 기기의 날짜와 시간이 맞지 않아요. 설정에서 자동으로 맞춰 주세요'};
+const CTEXT={off:'연결하지 않았어요',ok:'맞춰져 있어요',busy:'맞추는 중이에요',wait:'인터넷이 연결되면 저절로 맞춰져요',locked:'공유가 끊겼어요. 초대 링크를 다시 받아 주세요',full:'공유 공간이 가득 찼어요',pics:'사진을 둘 공간이 가득 찼어요. 글은 계속 맞춰져요',slow:'공유 공간이 잠시 쉬고 있어요. 나중에 저절로 다시 맞춰져요',clock:'이 기기의 날짜와 시간이 맞지 않아요. 설정에서 자동으로 맞춰 주세요'};
 function cst(s){C.st=s;const b=$('#syncb');if(b)b.dataset.c=s;const e=$('#cst');if(e)e.textContent=CTEXT[s]}
 const errSt=e=>e?.code===401||e?.code===403?'locked':e?.code===409?'clock':e?.code===507||e?.code===413?'full':e?.code===429||e?.code===500||e?.code===503?'slow':'wait';
 
-async function pullAll(c,k,since){const o=[];let seq=since;for(;;){const r=await api({url:c.url,k},`pull?since=${seq}&dev=${SES}`);for(const x of r.rows){const y=await unseal(k,x);if(y)o.push(y)}seq=r.seq;if(!r.more)return{rows:o,seq,born:r.born||'',n:+r.n||0}}}
+async function pullAll(c,k,since){const o=[];let seq=since;for(;;){const r=await api({url:c.url,secret:c.secret,k},`pull?since=${seq}&dev=${SES}`);for(const x of r.rows){const y=await unseal(k,x);if(y)o.push(y)}seq=r.seq;if(!r.more)return{rows:o,seq,born:r.born||'',n:+r.n||0}}}
 async function sync(){
   if(!C.k||G.demo)return;if(C.busy){C.again=true;return}
   C.busy=true;C.again=false;const k=C.k;if(C.st!=='ok')cst('busy');
@@ -1252,7 +1254,7 @@ async function sync(){
     for(let i=0;i<D.length;){const part=[];let z=0;while(i<D.length&&part.length<200&&z<6e5){const x=await seal(k,D[i][0],D[i][1],D[i][2]);z+=x[2].length;part.push(x);i++}if(C.k!==k)return;await api(C,'push',{m:'POST',body:JSON.stringify({dev:SES,rows:part})})}
     C.has=null;C.up=Math.max(C.up,top);C.at=Date.now();keep();
     if(await pics(k))C.again=true;
-    if(C.k!==k)return;cst('ok');news();
+    if(C.k!==k)return;cst(C.nopic>Date.now()?'pics':'ok');news();
     if((rec||evt)&&C.told&&S.phase==='app'&&!dlg.open)toast(`${nm(flipW(G.me||'a'))} ${[evt?`일정 ${evt}개`:'',rec?`기록 ${rec}건`:''].filter(Boolean).join('와 ')}${rec?'이':'가'} 들어왔어요`,null,2600);C.told=true;
   }catch(e){if(C.k===k){console.warn('맞추기',e?.code??e);cst(errSt(e))}}
   finally{C.busy=false;if(C.again&&C.k)setTimeout(sync,150)}
@@ -1283,9 +1285,9 @@ function upGo(){
 async function pics(k){
   const all=[...new Set(G.db.rows().map(r=>r[1]?.img).filter(i=>/^[\w-]{6,80}$/.test(i||'')))],known=new Set(C.pu);let n=0,more=false,got=false;
   for(const i of all){
-    const have=APP.takeImg(i);if(have&&known.has(i))continue;if(!have&&(C.miss?.get(i)||0)>Date.now())continue;if(n>=4){more=true;break}n++;
+    const have=APP.takeImg(i);if(have&&(known.has(i)||C.nopic>Date.now()))continue;if(!have&&(C.miss?.get(i)||0)>Date.now())continue;if(n>=4){more=true;break}n++;
     const h=await idOf(k,'img/'+i);
-    if(have){const u=new Uint8Array(await(await fetch(APP.kind==='web'?await APP.ready(i):imgUrl(i))).arrayBuffer());if(u.length>1.8e6){known.add(i);continue}await api(C,'pic/'+h,{m:'PUT',body:await lock(k,'pic '+h,u),ms:60000});known.add(i)}
+    if(have){const u=new Uint8Array(await(await fetch(APP.kind==='web'?await APP.ready(i):imgUrl(i))).arrayBuffer());if(u.length>1.8e6){known.add(i);continue}try{await api(C,'pic/'+h,{m:'PUT',body:await lock(k,'pic '+h,u),ms:60000});known.add(i)}catch(e){if(e?.code!==507)throw e;C.nopic=Date.now()+36e5}}
     else try{const u=await unlock(k,'pic '+h,new Uint8Array(await api(C,'pic/'+h,{bin:true,ms:60000})));if(APP.putImg(i,b64(u))){known.add(i);got=true}}catch(e){if(e?.code!==404&&e?.code!==undefined)throw e;(C.miss??=new Map()).set(i,Date.now()+30000)}
   }
   C.pu=[...known].filter(i=>all.includes(i));if(C.k===k)keep();if(got)paint();return more;
@@ -1294,14 +1296,14 @@ let cq;const soon=(ms=500)=>{if(!C.k)return;clearTimeout(cq);cq=setTimeout(sync,
 // 새 기록이 생기면 바로 알려 주는 선. 화면이 꺼져 있으면 잇지 않는다
 function wire(){
   clearTimeout(C.rt);if(!C.k||C.ws||document.hidden)return;
-  let w;try{w=new WebSocket(`${C.url.replace(/^http/,'ws')}/api/ws?dev=${SES}`,['salimjjak',C.k.token])}catch{return}
+  let w;try{w=new WebSocket(`${apiUrl(C).replace(/^http/,'ws')}ws?dev=${SES}`,['salimjjak',C.k.token])}catch{return}
   C.ws=w;w.onopen=()=>{C.retry=0;clearInterval(w.hb);w.hb=setInterval(()=>{if(w.wait){w.close();return}w.wait=true;try{w.send('p')}catch{}},45000)};
   w.onmessage=e=>{w.wait=false;if(e.data==='q')return;try{if(JSON.parse(e.data).join){C.n=Math.max(1,C.n);paint();toast('초대한 기기가 들어왔어요. 이제 함께 써요.')}}catch{}soon(60)};
   w.onclose=()=>{clearInterval(w.hb);if(C.ws!==w)return;C.ws=null;if(C.k&&!document.hidden){C.retry=Math.min(60000,(C.retry||1500)*1.8);C.rt=setTimeout(()=>{wire();sync()},C.retry)}};
 }
 const unwire=()=>{clearTimeout(C.rt);const w=C.ws;C.ws=null;if(w){clearInterval(w.hb);try{w.close()}catch{}}};
 function wake(){if(!C.k)return;if(document.hidden){unwire();if(C.busy)return;soon(0)}else{sync();wire()}}
-async function startCloud(c){Object.assign(C,{url:c.url,secret:c.secret,since:c.since||0,up:c.up||0,born:c.born||'',n:c.n||0,pu:c.pu||[],has:c.has||null,k:await mkKeys(c.secret),st:'busy',told:false,miss:null});cst('busy');G.db.changed=()=>soon();sync();wire()}
+async function startCloud(c){Object.assign(C,{url:c.url,secret:c.secret,since:c.since||0,up:c.up||0,born:c.born||'',n:c.n||0,pu:c.pu||[],has:c.has||null,k:await mkKeys(c.secret),st:'busy',told:false,miss:null,nopic:0});cst('busy');G.db.changed=()=>soon();sync();wire()}
 function stopCloud(){unwire();clearTimeout(cq);C.k=null;C.secret='';C.n=0;LS.set('invited',false);G.db.changed=null;keep();cst('off')}
 setInterval(()=>{if(C.k&&!document.hidden&&(C.ws?.readyState!==1||Date.now()-C.at>3e5))sync()},60000);
 addEventListener('online',wake);document.addEventListener('visibilitychange',wake);
@@ -1335,9 +1337,11 @@ const fail=(m,o={})=>{throw Object.assign(new Error(m),{say:m},o)};
 async function join(url,secret){
   let s;try{s=await api({url},'state')}catch(e){fail(e?.code?'그 주소에는 살림짝 공유 공간이 없어요. 주소를 다시 확인해 주세요.':'공유 공간에 연결하지 못했어요. 인터넷이 된다면 공유 공간이 아직 열리지 않은 거예요.')}
   if(s?.app!=='salimjjak')fail('그 주소에는 살림짝 공유 공간이 없어요. 주소를 다시 확인해 주세요.');
-  if(!secret){if(s.claimed)fail('이미 시작된 공유 공간이에요. 먼저 시작한 사람의 앱에서 ‘초대하기’를 눌러 링크를 받아 주세요.');secret=b64u(crypto.getRandomValues(new Uint8Array(32)))}
+  const fresh=!secret;
+  if(fresh){if(s.v>=2)secret=newKey();else{if(s.claimed)fail('이미 시작된 공유 공간이에요. 먼저 시작한 사람의 앱에서 ‘초대하기’를 눌러 링크를 받아 주세요.');secret=newKey().slice(1)}}
   const c={url,secret,k:await mkKeys(secret)};let got;
-  try{await api(c,'claim',{m:'POST'});got=await pullAll(c,c.k,0)}catch(e){fail(e?.code===403?'초대 링크가 맞지 않아요. 상대방에게 새 링크를 받아 주세요.':'연결하지 못했어요. 잠시 뒤에 다시 해 주세요.')}
+  // 받은 링크로 들어갈 때는 열려 있는 공간인지부터 본다. 그러지 않으면 틀린 링크로도 빈 공간이 새로 열린다
+  try{if(!fresh){got=await pullAll(c,c.k,0);got.n++}await api(c,'claim',{m:'POST'});got??=await pullAll(c,c.k,0)}catch(e){fail(e?.code===403||e?.code===401||e?.code===404?'초대 링크가 맞지 않거나 이미 닫힌 공간이에요. 상대방에게 새 링크를 받아 주세요.':'연결하지 못했어요. 잠시 뒤에 다시 해 주세요.')}
   const rows=got.rows,th=rows.find(r=>r[0]==='home/main')?.[1]?.names,my=G.home?.names;let sw=false;
   if(th&&my&&!(th.a===my.a&&th.b===my.b))sw=th.a===my.b&&th.b===my.a?true:await whoIs(th,my);
   if(sw){G.db.flipAll();G.me=flipW(G.me);LS.set('me',G.me)}
@@ -1360,6 +1364,7 @@ async function doJoin(l,btn){
 // 다른 앱이나 링크에서 넘어온 초대: 어디로 연결하는지 보여 주고 묻는다
 function gotLink(s){
   const l=readLink(s);if(!l)return toast('살림짝 초대 링크가 아니에요.');
+  if(!l.secret&&l.url===spaceUrl())return;                              // 열쇠 없이 ‘앱에서 열기’만 누른 것: 앱이 열렸으니 할 일이 없다
   if(G.demo){G.me=LS.get('me','');connect(G.db,false)}
   if(C.k&&C.url===l.url&&(!l.secret||l.secret===C.secret))return toast('이미 연결되어 있어요.');
   // 새로 설치한 앱에서 우리 공간의 초대를 열었으면 합칠 기록도 없으니 바로 들어간다
@@ -1402,7 +1407,7 @@ function webDisk(){
     rmImg(i){const u=pic.get(i);if(u)URL.revokeObjectURL(u);pic.delete(i);put('pics',i)},takeImg:i=>pic.has(i),
     url(i){if(!pic.has(i))return'';const u=pic.get(i);if(u)return u;const q=db.transaction('pics').objectStore('pics').get(i);q.onsuccess=()=>{if(q.result&&!pic.get(i)){pic.set(i,URL.createObjectURL(q.result));paint();for(const e of $$(`img[data-i="${i}"]`))e.src=pic.get(i)}};return'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='},
     async ready(i){if(pic.get(i))return pic.get(i);const b=await new Promise(r=>{const q=db.transaction('pics').objectStore('pics').get(i);q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)});if(!b)return'';pic.set(i,URL.createObjectURL(b));return pic.get(i)},
-    env:()=>JSON.stringify({v:'1.3',fs:1}),clip:()=>'',remind(){},askNotify(){},
+    env:()=>JSON.stringify({v:'1.4',fs:1}),clip:()=>'',remind(){},askNotify(){},
     inbox:()=>inboxText,clearInbox(){inboxText=''},
     pick(){const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=async()=>{if(!i.files[0])return;inboxText=await i.files[0].text();inbox()};i.click()},
     backup(n,j){down(n.replace(/\.zip$/,'.json'),new Blob([j],{type:'application/json'}));setTimeout(()=>__app('saved','1'),50)},
@@ -1418,7 +1423,7 @@ const outLink=()=>'kakaotalk://web/openExternal?url='+encodeURIComponent(locatio
 const asks=()=>inKakao||(isAnd&&!alone()&&!G.here);
 // 링크로 들어온 화면이 무엇부터 보여 줄지 정한다
 async function webEntry(had){
-  const k=(location.hash.match(/^#join=([\w-]{43})$/)||[])[1]||'';G.key=k;
+  const k=(location.hash.match(/^#join=(2?[\w-]{43})$/)||[])[1]||'';G.key=k;
   if(had&&(!k||k===had.secret)){G.hold=false;return}
   if(k){
     if(asks()){G.hold=false;S.phase='open';return paint()}
@@ -1426,9 +1431,7 @@ async function webEntry(had){
     if(await doJoin({url:location.origin,secret:k})){if(!isIOS)try{history.replaceState(null,'','/')}catch{}}else if(S.phase!=='app'){G.hold=false;S.phase='need'}
     return paint();
   }
-  if(S.phase==='app')return;
-  try{const s=await api({url:location.origin},'state');G.hold=false;S.phase=s.claimed?'need':asks()?'open':'new'}catch{G.hold=false;S.phase='nonet'}
-  paint();
+  if(S.phase!=='app'){G.hold=false;S.phase=asks()?'open':'new';paint()}
 }
 
 /* ---------- 안드로이드 앱: 기록은 휴대폰 안에, 둘의 기록은 파일로 합친다 ---------- */
@@ -1562,7 +1565,7 @@ async function bootApp(){
   let E={};try{E=JSON.parse(APP.env())}catch{}
   G.fs=E.fs||1;G.ver=E.v||'';if(!web){TM.host=E.dark?'dark':'light';theme()}document.documentElement.classList.add('native');scale();
   const keep=ok=>new Promise(r=>{saved=r;ok()});
-  G.assets={upload:async b=>{const s=await new Promise((r,x)=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(',')[1]);f.onerror=()=>x(new Error('read'));f.readAsDataURL(b)}),id=APP.addImg(s);if(!id)throw{code:'quota_or_state'};return{id}},delete:async id=>{APP.rmImg(id);if(C.k)try{await api(C,'pic/'+await idOf(C.k,'img/'+id),{m:'DELETE'})}catch{}}};
+  G.assets={upload:async b=>{const s=await new Promise((r,x)=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(',')[1]);f.onerror=()=>x(new Error('read'));f.readAsDataURL(b)}),id=APP.addImg(s);if(!id)throw{code:'quota_or_state'};return{id}},delete:async id=>{APP.rmImg(id);C.nopic=0;if(C.k)try{await api(C,'pic/'+await idOf(C.k,'img/'+id),{m:'DELETE'})}catch{}}};
   G.dl={save:async({filename,data})=>{if(!await keep(()=>APP.saveText(filename,filename.endsWith('.csv')?'text/csv':'application/json',data)))throw{code:'declined'}}};
   S.tab=HOME;$('#syncb').hidden=false;
   try{G.db=appStore(APP)}catch(e){console.warn(e);S.phase='nodb';return paint()}
@@ -1585,7 +1588,7 @@ const ACT={
   cut(){ask('이 기기의 연결을 끊을까요? 여기 있는 기록은 그대로 남고, 초대 링크로 다시 연결할 수 있어요.','끊기',()=>{stopCloud();shut();paint();toast('연결을 끊었어요')})},
   wipe(){ask('공유 공간의 기록을 모두 지울까요? 되돌릴 수 없어요. 두 기기에 있는 기록은 그대로 남지만 더는 맞춰지지 않아요.','모두 지우기',async()=>{try{await api(C,'home',{m:'DELETE'});stopCloud();shut();paint();toast('공유 공간을 비웠어요')}catch(e){oops('지우지 못했어요. 인터넷 연결을 확인하고 다시 해 주세요.')}})},
   inl(){F={};cloudPage({},true)},upd(){if(APP.updateMode()==='allow')return setSheet('upd');upGo()},upgo(){upGo()},upck(){news(true)},
-  here(){G.here=true;S.phase='boot';webEntry(null)},paste(){const l=readLink($('#pk').value);if(!l?.secret){const e=$('#perr');e.textContent='상대방에게 받은 초대 링크를 그대로 붙여 넣어 주세요.';e.hidden=false;return}G.hold=true;S.phase='boot';paint();doJoin(l).then(ok=>{if(!ok){G.hold=false;S.phase='need';paint()}})},retry(){S.phase='boot';paint();webEntry(G.db.local('cloud'))},
+  here(){G.here=true;S.phase='boot';webEntry(null)},paste(){const l=readLink($('#pk').value);if(!l?.secret){const e=$('#perr');e.textContent='상대방에게 받은 초대 링크를 그대로 붙여 넣어 주세요.';e.hidden=false;return}G.hold=true;S.phase='boot';paint();doJoin(l).then(ok=>{if(!ok){G.hold=false;S.phase='need';paint()}})},fresh(){S.phase='new';paint()},
   async lic(){const t=await fetch('/licenses.txt').then(r=>r.text()).catch(()=>'');F={k:'lic'};sheet('글꼴과 도구 사용권',`<pre style="white-space:pre-wrap;font:inherit;font-size:.8125rem;margin:0">${esc(t)}</pre>`,{back:'_'})},
   async move(b){b.disabled=true;try{await webPack()}catch(e){if(e?.code!=='declined'){console.warn(e);oops('파일을 만들지 못했어요. 잠시 뒤에 다시 해 주세요.')}}b.disabled=false},
   again(){if(G.db)connect(G.db,false)},
